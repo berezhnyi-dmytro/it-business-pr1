@@ -1,0 +1,53 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Students List</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="text-primary">Список студентів</h2>
+      <a href="/students/add" class="btn btn-success"
+        >➕ Додати нового студента</a
+      >
+    </div>
+
+    <table class="table table-striped table-hover border">
+      <thead class="table-dark">
+        <tr>
+          <th>Ім'я</th>
+          <th>Вік</th>
+          <th>Email</th>
+          <th class="text-center">Дії</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="student : ${students}">
+          <td th:text="${student.name}"></td>
+          <td th:text="${student.age}"></td>
+          <td th:text="${student.email}"></td>
+          <td class="text-center">
+            <a
+              th:href="@{/students/edit/{email}(email=${student.email})}"
+              class="btn btn-sm btn-outline-primary"
+              >Редагувати</a
+            >
+            <a
+              th:href="@{/students/delete/{email}(email=${student.email})}"
+              class="btn btn-sm btn-outline-danger"
+              onclick="return confirm('Ви впевнені?');"
+              >Видалити</a
+            >
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div th:if="${students.empty}" class="alert alert-info">
+      Список поки що порожній. Додайте першого студента!
+    </div>
+  </body>
+</html>

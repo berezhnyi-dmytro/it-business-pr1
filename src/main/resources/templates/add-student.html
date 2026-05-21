@@ -1,0 +1,67 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Manage Student</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light">
+    <div class="container mt-5">
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+              <h4 class="mb-0">Дані студента</h4>
+            </div>
+            <div class="card-body">
+              <form
+                th:action="@{/students/add}"
+                th:object="${student}"
+                method="post"
+              >
+                <div class="mb-3">
+                  <label class="form-label">Ім'я:</label>
+                  <input
+                    type="text"
+                    th:field="*{name}"
+                    class="form-control"
+                    placeholder="Введіть ПІБ"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Вік:</label>
+                  <input
+                    type="number"
+                    th:field="*{age}"
+                    class="form-control"
+                    placeholder="Наприклад, 19"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Email:</label>
+                  <input
+                    type="email"
+                    th:field="*{email}"
+                    class="form-control"
+                    placeholder="example@mail.com"
+                    required
+                  />
+                </div>
+                <div class="d-grid gap-2">
+                  <button type="submit" class="btn btn-primary">
+                    Зберегти дані
+                  </button>
+                  <a href="/students" class="btn btn-secondary">Скасувати</a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
